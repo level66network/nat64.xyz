@@ -1,0 +1,29 @@
+<table class="providers" role="table" data-status-url="{{ site.Params.statusFeed }}">
+  <caption class="visually-hidden">Public NAT64 and DNS64 providers</caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" data-sort>Provider</th>
+      <th role="columnheader" scope="col" data-sort>Country / City</th>
+      <th role="columnheader" scope="col">Status</th>
+      <th role="columnheader" scope="col">DNS64 server</th>
+      <th role="columnheader" scope="col">NAT64 prefix</th>
+      <th role="columnheader" scope="col">DoH</th>
+      <th role="columnheader" scope="col">DoT</th>
+      <th role="columnheader" scope="col">Remarks</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {{- range site.Data.providers }}
+    <tr role="row" class="provider">
+      <td role="cell" data-label="Provider">{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</td>
+      <td role="cell" data-label="Country / City">{{ .location }}</td>
+      <td role="cell" data-label="Status" data-monitors="{{ delimit .monitors "," }}"><span class="none">–</span></td>
+      <td role="cell" data-label="DNS64 server">{{ partial "values.html" .dns64 }}</td>
+      <td role="cell" data-label="NAT64 prefix">{{ partial "values.html" .prefixes }}</td>
+      <td role="cell" data-label="DoH">{{ partial "values.html" .doh }}</td>
+      <td role="cell" data-label="DoT">{{ partial "values.html" .dot }}</td>
+      <td role="cell" data-label="Remarks">{{ with .remarks }}{{ . }}{{ else }}<span class="none">–</span>{{ end }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

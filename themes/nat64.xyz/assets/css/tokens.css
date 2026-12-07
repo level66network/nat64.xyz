@@ -1,0 +1,297 @@
+/* =========================================================================
+   level66.network — Design Standard v1.0 (2026-08)
+   Gemeinsame Token-Ebene für level66.network, MAINPORT und flowwler.
+
+   Aufbau:
+     1. Struktur-Tokens  — für alle Marken identisch, nicht überschreibbar
+     2. Rollen-Tokens    — je Marke belegt, immer dieselben Namen
+     3. Komponenten      — nutzen ausschließlich Rollen-Tokens
+
+   Regel: Komponenten-CSS enthält keine Hex-Werte. Wer einen Hex-Wert
+   außerhalb von Abschnitt 2 schreibt, umgeht den Standard.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. STRUKTUR — für alle Marken gleich
+   ------------------------------------------------------------------------- */
+:root {
+  /* Schrift */
+  --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;                 /* 800 gibt es nicht */
+
+  /* Typo-Skala: Basis 16 px, Ratio 1,2 */
+  --text-xs:   0.8rem;            /* 12,8 px — Meta, Captions */
+  --text-base: 1rem;              /* 16,0 px — Fließtext */
+  --text-h6:   1.2rem;            /* 19,2 px */
+  --text-h5:   1.44rem;           /* 23,0 px */
+  --text-h4:   1.728rem;          /* 27,6 px */
+  --text-h3:   2.0736rem;         /* 33,2 px */
+  --text-h2:   2.48832rem;        /* 39,8 px */
+  --text-h1:   2.98598rem;        /* 47,8 px */
+  /* Mobile Stufen (< 768 px) */
+  --text-h3-sm: 1.86624rem;       /* 29,9 px */
+  --text-h2-sm: 2.239488rem;      /* 35,8 px */
+  --text-h1-sm: 2.6873856rem;     /* 43,0 px */
+
+  --leading-tight: 1.25;          /* Headlines */
+  --leading-normal: 1.5;          /* Fließtext */
+  --leading-relaxed: 1.625;       /* Listen, lange Absätze */
+  --tracking-label: 0.02em;       /* Versal-Labels */
+
+  /* Abstände — Basis 4 px, keine Zwischenwerte */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-28: 112px;
+
+  /* Radien — genau drei */
+  --radius-control: 4px;          /* Button, Feld, Bild, Tag */
+  --radius-surface: 8px;          /* Card, Tabelle, Panel */
+  --radius-pill: 999px;           /* Meta-Chips, Badges */
+
+  /* Layout — responsive Maxima wie im Hugo-Theme */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+  --gutter: var(--space-6);       /* 24 px */
+  --gutter-sm: var(--space-4);    /* 16 px, < 768 px */
+  --section-y: var(--space-24);   /* 96 px */
+  --section-y-sm: var(--space-16);/* 64 px, < 768 px */
+  --section-y-wide: var(--space-28); /* 112 px, >= 1280 px */
+
+  /* Rahmen, Fokus, Bewegung */
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --duration: 150ms;
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Status — für alle Marken gleich, nie markenabhängig.
+     Solid = Text/Icon/Rahmen, Tint = Fläche. Jeder Solid-Wert hat ≥ 4,5:1 auf Weiß
+     und auf seinem Tint. Immer mit Wort oder Icon, nie Farbe allein.
+     Nicht für Netzdiagramme (dort: Kreuz mit Label, nie über Rot). */
+  --state-ok:         #2b7a4b;    /* 5,3:1 auf Weiß — Betrieb */
+  --state-ok-tint:    #e9f4ed;
+  --state-maint:      #3b5f8f;    /* 6,5:1 — geplante Wartung */
+  --state-maint-tint: #e9eef6;
+  --state-warn:       #8a6200;    /* 5,5:1 — Einschränkung, Redundanzverlust */
+  --state-warn-tint:  #fbf1d5;
+  --state-down:       #b3262e;    /* 6,5:1 — Ausfall */
+  --state-down-tint:  #f9e8e8;
+}
+
+/* Breakpoints (mobile-first, min-width) — als Kommentar, da CSS-Variablen
+   in Media Queries nicht funktionieren:
+     sm  640px   md  768px   lg 1024px   xl 1280px
+   MAINPORT migriert von max-width 380/720/960 auf diese Werte. */
+
+/* -------------------------------------------------------------------------
+   2. ROLLEN — je Marke belegt, Namen bleiben gleich
+   ------------------------------------------------------------------------- */
+
+/* --- Dachmarke: level66.network (Default) --- */
+:root,
+[data-brand="level66"] {
+  --surface:          #ffffff;
+  --surface-alt:      #f6f6f6;
+  --surface-inverse:  #2b2e31;
+
+  --text:             #333333;    /* 12,6:1 auf --surface */
+  --text-muted:       #717171;    /*  4,9:1 auf --surface (ab 12,8 px), 4,5:1 auf --surface-alt (ab 16 px) */
+  --text-inverse:     #ffffff;    /* 13,7:1 auf --surface-inverse */
+
+  --border:           #e0e0e0;
+  --border-inverse:   rgba(255, 255, 255, 0.2);
+
+  --action:           #333333;    /* Primär-Button Fläche */
+  --action-text:      #ffffff;
+  --action-hover:     #2b2e31;
+  --action-hover-text:#ffffff;
+
+  --link:             #333333;
+  --link-inverse:     #ffffff;
+
+  --accent:           #ff5a1f;    /* Rot-Orange, nur Flächen, Icons, Fokus — kein Text (3,1:1 auf Weiß) */
+  --focus:            #ff5a1f;
+}
+
+/* --- Plattformmarke: MAINPORT --- */
+[data-brand="mainport"] {
+  --surface:          #ffffff;
+  --surface-alt:      #f7fafd;
+  --surface-inverse:  #142c41;
+
+  --text:             #142c41;    /* 13,7:1 auf --surface */
+  --text-muted:       #4b5a6a;    /*  7,1:1 */
+  --text-inverse:     #f7fafd;    /* 13,7:1 auf --surface-inverse */
+
+  --border:           #e0e0e0;    /* ersetzt #cccccc */
+  --border-inverse:   rgba(247, 250, 253, 0.25);
+
+  --action:           #ff7700;    /* Primär bleibt Orange */
+  --action-text:      #142c41;    /*  5,4:1 — ersetzt #f7fafd mit 2,5:1 */
+  --action-hover:     #142c41;
+  --action-hover-text:#f7fafd;
+
+  --link:             #2a6496;    /* NEU: Aqua-Abstufung, 6,3:1 auf Weiß */
+  --link-inverse:     #7fb3dd;    /* NEU: Aqua-Abstufung, 6,4:1 auf Navy */
+
+  --accent:           #3c84c3;    /* nur Flächen, Icons, Fokus — kein Text */
+  --focus:            #3c84c3;
+}
+
+/* --- Produktmarke: flowwler (vorläufig, bis eigenes System steht) --- */
+[data-brand="flowwler"] {
+  --surface:          #ffffff;
+  --surface-alt:      #f6f6f6;
+  --surface-inverse:  #020813;
+
+  --text:             #333333;
+  --text-muted:       #717171;
+  --text-inverse:     #f6f6f6;    /* 18,6:1 auf --surface-inverse */
+
+  --border:           #e0e0e0;
+  --border-inverse:   rgba(246, 246, 246, 0.2);
+
+  --action:           #82d53a;    /* Primär-Button: Signal-Grün */
+  --action-text:      #020813;    /* 11,0:1 */
+  --action-hover:     #2aa2ce;
+  --action-hover-text:#020813;    /*  6,8:1 */
+
+  --link:             #1b7fa6;    /* NEU: dunklere Abstufung, 4,5:1 auf Weiß */
+  --link-inverse:     #2aa2ce;    /*  6,8:1 auf --surface-inverse */
+
+  --accent:           #82d53a;
+  --focus:            #2aa2ce;
+}
+
+/* -------------------------------------------------------------------------
+   3. KOMPONENTEN — nur Rollen-Tokens, keine Hex-Werte
+   ------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* Fokusring: 2 px in --focus, 2 px Abstand — für alle Marken, nie ausblenden */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+h1, h2, h3, h4, h5, h6 { line-height: var(--leading-tight); font-weight: var(--fw-bold); margin: 0 0 var(--space-3); }
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); font-weight: var(--fw-semibold); }
+h4 { font-size: var(--text-h4); font-weight: var(--fw-semibold); }
+h5 { font-size: var(--text-h5); font-weight: var(--fw-semibold); }
+h6 { font-size: var(--text-h6); font-weight: var(--fw-semibold); }
+
+@media (max-width: 767px) {
+  h1 { font-size: var(--text-h1-sm); }
+  h2 { font-size: var(--text-h2-sm); }
+  h3 { font-size: var(--text-h3-sm); }
+}
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter-sm);
+}
+@media (min-width:  640px) { .container { max-width: var(--container-sm); } }
+@media (min-width:  768px) { .container { max-width: var(--container-md); padding-inline: var(--gutter); } }
+@media (min-width: 1024px) { .container { max-width: var(--container-lg); } }
+@media (min-width: 1280px) { .container { max-width: var(--container-xl); } }
+@media (min-width: 1536px) { .container { max-width: var(--container-2xl); } }
+
+.section { padding-block: var(--section-y-sm); }
+@media (min-width: 768px)  { .section { padding-block: var(--section-y); } }
+@media (min-width: 1280px) { .section { padding-block: var(--section-y-wide); } }
+.section--alt     { background: var(--surface-alt); }
+.section--inverse { background: var(--surface-inverse); color: var(--text-inverse); }
+
+.card {
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-surface);
+  padding: var(--space-6);
+}
+.section--inverse .card { border-color: var(--border-inverse); background: transparent; }
+
+.btn {
+  display: inline-block;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-5);
+  font-weight: var(--fw-semibold);
+  background: var(--action);
+  color: var(--action-text);
+  transition: background var(--duration) var(--easing), color var(--duration) var(--easing);
+}
+.btn:hover { background: var(--action-hover); color: var(--action-hover-text); }
+
+.btn--secondary {
+  background: transparent;
+  border-color: var(--action);
+  color: var(--text);
+}
+.btn--secondary:hover { background: var(--action); color: var(--action-text); }
+
+a { color: var(--link); text-decoration: underline; }
+.section--inverse a { color: var(--link-inverse); }
+
+.tag {
+  display: inline-block;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.badge { border-radius: var(--radius-pill); }
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+input, select, textarea {
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: var(--fw-semibold); }
+th, td { padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--border); }
+
+hr, .divider { border: 0; border-top: var(--border-width) solid var(--border); margin-block: var(--space-8); }
+
+/* Schatten gibt es nicht — Ausnahme: der sticky Header im gescrollten Zustand. */
+.site-header--scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }

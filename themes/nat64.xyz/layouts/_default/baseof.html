@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ or site.Language.LanguageCode site.Language.Lang }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+<html lang="en" data-brand="level66">
 <head>
-  {{ partial "head.html" . }}
+  {{- partial "head.html" . }}
 </head>
-<body class="d-flex flex-column h-100">
-  <main role="main" class="flex-shrink-0">
-    {{ block "main" . }}{{ end }}
+<body>
+  {{ partial "header.html" . }}
+  <main>
+    {{- block "main" . }}{{ end }}
   </main>
-  <footer class="footer mt-auto py-3">
-    {{ partial "footer.html" . }}
-  </footer>
+  {{ partial "footer.html" . }}
 </body>
 </html>
