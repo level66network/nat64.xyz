@@ -21,8 +21,8 @@
   dns64: *kasper_dns
   prefixes: *kasper_prefixes
   dot: [dot.nat64.dk]
-- name: level66.services
-  url: https://level66.services/services/nat64/
+- name: level66.network
+  url: https://level66.network/services/#nat64
   location: Germany / Anycast
   monitors: [793297082, 793297075, 796178148]
   dns64: ["2001:67c:2960::64", "2001:67c:2960::6464"]

@@ -2,7 +2,11 @@
 
 > {{ .Description }}
 
-Run by level66.network, which is also one of the listed providers. Changes: {{ site.Params.repo }}
+Run by [level66.network](https://level66.network/), which is also one of the listed providers.
+
+- [Provider list]({{ .Permalink }}): the same data as a web page
+- [Source and changes]({{ site.Params.repo }}): add or update a provider
+- [Uptime status]({{ site.Params.status }}): monitoring of the providers
 
 ## Providers
 {{ range site.Data.providers }}

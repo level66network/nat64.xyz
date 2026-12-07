@@ -67,3 +67,13 @@ test('should give every provider a status cell with monitors', () => {
   assert.equal(html.match(/data-monitors="?\d+(,\d+)*/g)?.length, 7);
   assert.match(html, /loaded by your browser from UptimeRobot/);
 });
+
+test('should serve and link a favicon.ico', () => {
+  const icon = readFileSync(join(out, 'favicon.ico'));
+  assert.equal(icon.readUInt16LE(2), 1, 'ICO type');
+  assert.match(html, /<link rel="?icon"? href="?\/favicon\.ico/);
+});
+
+test('should use Markdown links in llms.txt', () => {
+  assert.match(read('llms.txt'), /\[[^\]]+\]\(https:\/\/[^)]+\)/);
+});
