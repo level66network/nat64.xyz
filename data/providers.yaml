@@ -21,8 +21,8 @@
   dns64: *kasper_dns
   prefixes: *kasper_prefixes
   dot: [dot.nat64.dk]
-- name: level66.services
-  url: https://level66.services/services/nat64/
+- name: level66.network
+  url: https://level66.network/services/#nat64
   location: Germany / Anycast
   monitors: [793297082, 793297075, 796178148]
   dns64: ["2001:67c:2960::64", "2001:67c:2960::6464"]
@@ -32,15 +32,3 @@
   monitors: [785082843, 785082844, 796178159]
   dns64: ["2001:67c:2b0::4", "2001:67c:2b0::6"]
   prefixes: ["2001:67c:2b0:db32:0:1::/96"]
-- name: ZTVI
-  url: https://www.ztvi.org
-  location: U.S.A. / Fremont
-  monitors: [801405203, 801405234]
-  dns64: [dns64.fm2.ztvi.org, "2602:fc59:b0:9e::64"]
-  prefixes: ["2602:fc59:b0:64::/96"]
-- name: ZTVI
-  url: https://www.ztvi.org
-  location: U.S.A. / Chicago
-  monitors: [801405210, 801405242]
-  dns64: [dns64.cmi.ztvi.org, "2602:fc59:11:1::64"]
-  prefixes: ["2602:fc59:11:64::/96"]

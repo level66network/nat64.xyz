@@ -26,8 +26,8 @@ test('should load no assets from third parties', () => {
 });
 
 test('should list every provider with its prefixes', () => {
-  assert.equal(html.match(/<tr role="?row"? class="?provider/g)?.length, 7);
-  for (const value of ['2001:67c:2960:6464::/96', '2602:fc59:11:64::/96', 'dot.nat64.dk', 'dns64.cmi.ztvi.org']) {
+  assert.equal(html.match(/<tr role="?row"? class="?provider/g)?.length, 5);
+  for (const value of ['2001:67c:2960:6464::/96', '2001:67c:2b0:db32:0:1::/96', 'dot.nat64.dk']) {
     assert.ok(html.includes(value), value);
   }
 });
@@ -43,7 +43,7 @@ test('should embed valid JSON-LD listing the providers', () => {
   const json = html.match(/<script type="?application\/ld\+json"?>(.*?)<\/script>/s)[1];
   const data = JSON.parse(json);
   assert.equal(data['@type'], 'ItemList');
-  assert.equal(data.itemListElement.length, 7);
+  assert.equal(data.itemListElement.length, 5);
 });
 
 test('should publish robots.txt, sitemap and llms.txt', () => {
@@ -64,6 +64,6 @@ test('should keep hex colours inside the token file', () => {
 });
 
 test('should give every provider a status cell with monitors', () => {
-  assert.equal(html.match(/data-monitors="?\d+(,\d+)*/g)?.length, 7);
+  assert.equal(html.match(/data-monitors="?\d+(,\d+)*/g)?.length, 5);
   assert.match(html, /loaded by your browser from UptimeRobot/);
 });
