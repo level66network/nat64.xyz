@@ -2,11 +2,15 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, existsSync, cpSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const HUGO = process.env.HUGO ?? 'hugo';
+// Expectations come from the data file, so adding a provider needs no test change.
+const providers = readFileSync('data/providers.yaml', 'utf8').split(/^(?=- name:)/m).filter((block) => block.startsWith('- name:'));
+const monitored = providers.filter((block) => /^  monitors:/m.test(block));
+const prefixes = providers.join('').match(/[0-9a-f:]+::\/96/g);
 let out;
 let html;
 
@@ -26,8 +30,8 @@ test('should load no assets from third parties', () => {
 });
 
 test('should list every provider with its prefixes', () => {
-  assert.equal(html.match(/<tr role="?row"? class="?provider/g)?.length, 7);
-  for (const value of ['2001:67c:2960:6464::/96', '2602:fc59:11:64::/96', 'dot.nat64.dk', 'dns64.cmi.ztvi.org']) {
+  assert.equal(html.match(/<tr role="?row"? class="?provider/g)?.length, providers.length);
+  for (const value of prefixes) {
     assert.ok(html.includes(value), value);
   }
 });
@@ -43,7 +47,7 @@ test('should embed valid JSON-LD listing the providers', () => {
   const json = html.match(/<script type="?application\/ld\+json"?>(.*?)<\/script>/s)[1];
   const data = JSON.parse(json);
   assert.equal(data['@type'], 'ItemList');
-  assert.equal(data.itemListElement.length, 7);
+  assert.equal(data.itemListElement.length, providers.length);
 });
 
 test('should publish robots.txt, sitemap and llms.txt', () => {
@@ -63,8 +67,8 @@ test('should keep hex colours inside the token file', () => {
   }
 });
 
-test('should give every provider a status cell with monitors', () => {
-  assert.equal(html.match(/data-monitors="?\d+(,\d+)*/g)?.length, 7);
+test('should link monitored providers to their monitors', () => {
+  assert.equal(html.match(/data-monitors="?\d+(,\d+)*/g)?.length ?? 0, monitored.length);
   assert.match(html, /loaded by your browser from UptimeRobot/);
 });
 
@@ -76,4 +80,16 @@ test('should serve and link a favicon.ico', () => {
 
 test('should use Markdown links in llms.txt', () => {
   assert.match(read('llms.txt'), /\[[^\]]+\]\(https:\/\/[^)]+\)/);
+});
+
+test('should build with a provider that has only the required fields', () => {
+  const copy = mkdtempSync(join(tmpdir(), 'nat64-min-'));
+  try {
+    for (const path of ['hugo.toml', 'content', 'data', 'themes']) cpSync(path, join(copy, path), { recursive: true });
+    appendFileSync(join(copy, 'data/providers.yaml'), '- name: Minimal\n  location: Nowhere\n  dns64: ["2001:db8::64"]\n  prefixes: ["2001:db8:64::/96"]\n');
+    execFileSync(HUGO, ['-s', copy, '-d', join(copy, 'public')], { stdio: 'pipe' });
+    assert.match(readFileSync(join(copy, 'public/index.html'), 'utf8'), /2001:db8:64::\/96/);
+  } finally {
+    rmSync(copy, { recursive: true, force: true });
+  }
 });
