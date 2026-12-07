@@ -1,0 +1,8 @@
+{{- $items := slice }}
+{{- range $i, $p := site.Data.providers }}
+  {{- $name := printf "%s (%s)" $p.name $p.location }}
+  {{- $desc := printf "DNS64: %s. NAT64 prefix: %s." (delimit $p.dns64 ", ") (delimit $p.prefixes ", ") }}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $name "description" $desc) }}
+{{- end }}
+{{- $data := dict "@context" "https://schema.org" "@type" "ItemList" "name" .Title "url" .Permalink "itemListElement" $items }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

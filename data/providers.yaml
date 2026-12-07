@@ -1,0 +1,46 @@
+# Public NAT64/DNS64 providers. Add, update or remove entries via pull request.
+# Required: name, location, dns64, prefixes. Optional: monitors (UptimeRobot IDs), url, doh, dot, remarks.
+- name: Kasper Dupont
+  url: https://nat64.net/public-providers
+  location: Germany / Nürnberg
+  monitors: [785082829]
+  dns64: &kasper_dns ["2a00:1098:2b::1", "2a00:1098:2c::1", "2a01:4f8:c2c:123f::1"]
+  prefixes: &kasper_prefixes ["2a00:1098:2b::/96", "2a00:1098:2c:1::/96", "2a01:4f8:c2c:123f:64::/96", "2a01:4f9:c010:3f02:64::/96"]
+  dot: [dot.nat64.dk]
+- name: Kasper Dupont
+  url: https://nat64.net/public-providers
+  location: United Kingdom / London
+  monitors: [785082834]
+  dns64: *kasper_dns
+  prefixes: *kasper_prefixes
+  dot: [dot.nat64.dk]
+- name: Kasper Dupont
+  url: https://nat64.net/public-providers
+  location: Finland / Helsinki
+  monitors: [785082836]
+  dns64: *kasper_dns
+  prefixes: *kasper_prefixes
+  dot: [dot.nat64.dk]
+- name: level66.services
+  url: https://level66.services/services/nat64/
+  location: Germany / Anycast
+  monitors: [793297082, 793297075, 796178148]
+  dns64: ["2001:67c:2960::64", "2001:67c:2960::6464"]
+  prefixes: ["2001:67c:2960:6464::/96"]
+- name: Trex
+  location: Finland / Tampere
+  monitors: [785082843, 785082844, 796178159]
+  dns64: ["2001:67c:2b0::4", "2001:67c:2b0::6"]
+  prefixes: ["2001:67c:2b0:db32:0:1::/96"]
+- name: ZTVI
+  url: https://www.ztvi.org
+  location: U.S.A. / Fremont
+  monitors: [801405203, 801405234]
+  dns64: [dns64.fm2.ztvi.org, "2602:fc59:b0:9e::64"]
+  prefixes: ["2602:fc59:b0:64::/96"]
+- name: ZTVI
+  url: https://www.ztvi.org
+  location: U.S.A. / Chicago
+  monitors: [801405210, 801405242]
+  dns64: [dns64.cmi.ztvi.org, "2602:fc59:11:1::64"]
+  prefixes: ["2602:fc59:11:64::/96"]

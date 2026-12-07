@@ -2,6 +2,18 @@ baseURL = 'https://nat64.xyz/'
 languageCode = 'en-us'
 title = 'nat64.xyz'
 theme = 'nat64.xyz'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'rss']
 
-[markup.goldmark.renderer]
-  unsafe = true # Allow HTML in md files
+[params]
+  repo = 'https://github.com/level66network/nat64.xyz'
+  status = 'https://stats.uptimerobot.com/GQ5RyTJLKZ'
+  statusFeed = 'https://stats.uptimerobot.com/api/getMonitorList/GQ5RyTJLKZ'
+
+[outputs]
+  home = ['html', 'llms']
+
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
