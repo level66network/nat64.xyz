@@ -17,7 +17,7 @@
     <tr role="row" class="provider">
       <td role="cell" data-label="Provider">{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</td>
       <td role="cell" data-label="Country / City">{{ .location }}</td>
-      <td role="cell" data-label="Status" data-monitors="{{ delimit .monitors "," }}"><span class="none">–</span></td>
+      <td role="cell" data-label="Status"{{ with .monitors }} data-monitors="{{ delimit . "," }}"{{ end }}><span class="none">–</span></td>
       <td role="cell" data-label="DNS64 server">{{ partial "values.html" .dns64 }}</td>
       <td role="cell" data-label="NAT64 prefix">{{ partial "values.html" .prefixes }}</td>
       <td role="cell" data-label="DoH">{{ partial "values.html" .doh }}</td>
