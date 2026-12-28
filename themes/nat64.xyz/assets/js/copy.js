@@ -2,7 +2,10 @@ const RESET_MS = 2000;
 
 const addCopyButton = (cell) => {
   const provider = cell.closest('tr').cells[0].textContent.trim();
-  const servers = [...cell.querySelectorAll('code')].map((code) => code.textContent.trim()).join('\n');
+  // Resolver settings take addresses, not hostnames. Only IPv6 addresses contain a colon.
+  const addresses = [...cell.querySelectorAll('code')].map((code) => code.textContent.trim()).filter((value) => value.includes(':'));
+  if (addresses.length === 0) return;
+
   const button = document.createElement('button');
   let timer;
 
@@ -10,13 +13,13 @@ const addCopyButton = (cell) => {
     button.textContent = text;
     button.setAttribute('aria-label', label);
   };
-  const reset = () => show('Copy', `Copy DNS64 servers: ${provider}`);
+  const reset = () => show('Copy', `Copy DNS64 addresses: ${provider}`);
 
   button.type = 'button';
   button.className = 'btn btn--secondary copy';
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(servers);
+      await navigator.clipboard.writeText(addresses.join('\n'));
       show('Copied', 'Copied');
     } catch {
       show('Failed', 'Copy failed');
