@@ -25,7 +25,7 @@
   prefixes: *kasper_prefixes
   dot: [dot.nat64.dk]
 - name: level66.network
-  url: https://level66.network/services/#nat64
+  url: https://level66.network/
   terms: https://level66.network/services/#nat64
   location: Germany / Anycast
   monitors: [793297082, 793297075, 796178148]
