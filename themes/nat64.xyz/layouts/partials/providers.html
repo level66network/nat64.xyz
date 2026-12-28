@@ -1,3 +1,10 @@
+<svg hidden>
+  <symbol id="icon-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c4 4 4 8.5 0 12.5M8 1.75c-4 4-4 8.5 0 12.5"/></symbol>
+  <symbol id="icon-document" viewBox="0 0 16 16"><path d="M9.5 1.75h-6v12.5h9v-9.5zM9.5 1.75v3h3M5.75 8.25h4.5M5.75 11h4.5"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 16 16"><rect x="5.75" y="5.75" width="8.5" height="8.5" rx="1.5"/><path d="M3.5 10.25h-.25a1.5 1.5 0 0 1-1.5-1.5v-5.5a1.5 1.5 0 0 1 1.5-1.5h5.5a1.5 1.5 0 0 1 1.5 1.5v.25"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 16 16"><path d="m3 8.5 3.5 3.5 6.5-7.5"/></symbol>
+  <symbol id="icon-cross" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+</svg>
 <table class="providers" role="table" data-status-url="{{ site.Params.statusFeed }}">
   <caption class="visually-hidden">Public NAT64 and DNS64 providers</caption>
   <thead role="rowgroup">
@@ -26,8 +33,8 @@
         {{- if or .url .terms .remarks }}
         {{- with .remarks }}<p>{{ . }}</p>{{ end }}
         <div class="links">
-          {{- if .url }}<a class="btn btn--secondary" href="{{ .url }}" aria-label="Website: {{ .name }}">Website</a>{{ end }}
-          {{- if .terms }}<a class="btn btn--secondary" href="{{ .terms }}" aria-label="TOS: {{ .name }}">TOS</a>{{ end -}}
+          {{- if .url }}<a href="{{ .url }}" aria-label="Website: {{ .name }}"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Website</a>{{ end }}
+          {{- if .terms }}<a href="{{ .terms }}" aria-label="TOS: {{ .name }}"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>TOS</a>{{ end -}}
         </div>
         {{- else }}<span class="none">–</span>{{ end -}}
       </td>

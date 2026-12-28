@@ -9,20 +9,22 @@ const addCopyButton = (cell) => {
   const button = document.createElement('button');
   let timer;
 
-  const show = (text, label) => {
-    button.textContent = text;
+  const show = (icon, label) => {
+    button.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#icon-${icon}"/></svg>`;
+    button.dataset.icon = icon;
+    button.title = label;
     button.setAttribute('aria-label', label);
   };
-  const reset = () => show('Copy', `Copy DNS64 addresses: ${provider}`);
+  const reset = () => show('copy', `Copy DNS64 addresses: ${provider}`);
 
   button.type = 'button';
-  button.className = 'btn btn--secondary copy';
+  button.className = 'copy';
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(addresses.join('\n'));
-      show('Copied', 'Copied');
+      show('check', 'Copied');
     } catch {
-      show('Failed', 'Copy failed');
+      show('cross', 'Copy failed');
     }
     clearTimeout(timer);
     timer = setTimeout(reset, RESET_MS);
