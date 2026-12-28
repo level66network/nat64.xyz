@@ -32,6 +32,7 @@
   dns64: ["2001:67c:2960::64", "2001:67c:2960::6464"]
   prefixes: ["2001:67c:2960:6464::/96"]
 - name: Trex
+  url: https://www.trex.fi
   terms: https://www.trex.fi/2011/dns64.html
   location: Finland / Tampere
   monitors: [785082843, 785082844, 796178159]
