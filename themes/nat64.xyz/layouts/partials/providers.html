@@ -22,7 +22,7 @@
       <td role="cell" data-label="NAT64 prefix">{{ partial "values.html" .prefixes }}</td>
       <td role="cell" data-label="DoH">{{ partial "values.html" .doh }}</td>
       <td role="cell" data-label="DoT">{{ partial "values.html" .dot }}</td>
-      <td role="cell" data-label="Remarks">{{ with .remarks }}{{ . }}{{ else }}<span class="none">–</span>{{ end }}</td>
+      <td role="cell" data-label="Remarks">{{ with .remarks }}{{ . }}{{ end }}{{ if and .remarks .terms }}<br>{{ end }}{{ if .terms }}<a href="{{ .terms }}" aria-label="Terms: {{ .name }}">Terms</a>{{ end }}{{ if not (or .remarks .terms) }}<span class="none">–</span>{{ end }}</td>
     </tr>
     {{- end }}
   </tbody>
