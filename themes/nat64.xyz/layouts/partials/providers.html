@@ -33,8 +33,8 @@
         {{- if or .url .terms .remarks }}
         {{- with .remarks }}<p>{{ . }}</p>{{ end }}
         <div class="links">
-          {{- if .url }}<a class="btn" href="{{ .url }}" aria-label="Website: {{ .name }}"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Website</a>{{ end }}
-          {{- if .terms }}<a class="btn" href="{{ .terms }}" aria-label="TOS: {{ .name }}"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>TOS</a>{{ end -}}
+          {{- if .url }}<a href="{{ .url }}" aria-label="Website: {{ .name }}"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Website</a>{{ end }}
+          {{- if .terms }}<a href="{{ .terms }}" aria-label="TOS: {{ .name }}"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>TOS</a>{{ end -}}
         </div>
         {{- else }}<span class="none">–</span>{{ end -}}
       </td>

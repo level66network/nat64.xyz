@@ -18,7 +18,7 @@ const addCopyButton = (cell) => {
   const reset = () => show('copy', `Copy DNS64 addresses: ${provider}`);
 
   button.type = 'button';
-  button.className = 'btn copy';
+  button.className = 'copy';
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(addresses.join('\n'));
