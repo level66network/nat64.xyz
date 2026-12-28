@@ -11,6 +11,7 @@ Edit [`data/providers.yaml`](data/providers.yaml) and open a pull request.
 ```yaml
 - name: Example Networks
   url: https://example.net/nat64        # optional
+  terms: https://example.net/terms      # optional, terms or usage policy
   location: Germany / Frankfurt
   dns64: ["2001:db8::64"]
   prefixes: ["2001:db8:64::/96"]

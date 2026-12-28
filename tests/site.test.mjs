@@ -36,6 +36,17 @@ test('should list every provider with its prefixes', () => {
   }
 });
 
+test('should link the terms of exactly the providers that have them', () => {
+  const terms = providers.flatMap((block) => block.match(/^  terms: (\S+)/m)?.[1] ?? []);
+  assert.ok(terms.length > 0);
+  assert.equal(html.match(/>Terms<\/a>/g)?.length, terms.length);
+  assert.equal(read('llms.txt').match(/\[Terms\]\(/g)?.length, terms.length);
+  for (const url of terms) {
+    assert.ok(html.includes(url), url);
+    assert.ok(read('llms.txt').includes(`[Terms](${url})`), url);
+  }
+});
+
 test('should carry title, description, canonical and one h1', () => {
   assert.match(html, /<title>[^<]*NAT64[^<]*<\/title>/);
   assert.match(html, /<meta name="?description"? content=/);

@@ -10,5 +10,5 @@ Run by [level66.network](https://level66.network/), which is also one of the lis
 
 ## Providers
 {{ range site.Data.providers }}
-- {{ .name }} ({{ .location }}): DNS64 {{ delimit .dns64 ", " }}; NAT64 prefix {{ delimit .prefixes ", " }}{{ with .dot }}; DoT {{ delimit . ", " }}{{ end }}{{ with .doh }}; DoH {{ delimit . ", " }}{{ end }}
+- {{ .name }} ({{ .location }}): DNS64 {{ delimit .dns64 ", " }}; NAT64 prefix {{ delimit .prefixes ", " }}{{ with .dot }}; DoT {{ delimit . ", " }}{{ end }}{{ with .doh }}; DoH {{ delimit . ", " }}{{ end }}{{ with .terms }}; [Terms]({{ . }}){{ end }}
 {{- end }}
