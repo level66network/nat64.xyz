@@ -40,8 +40,8 @@ test('should list every provider with its prefixes', () => {
 test('should link website and terms of exactly the providers that have them', () => {
   const terms = providers.flatMap((block) => block.match(/^  terms: (\S+)/m)?.[1] ?? []);
   assert.ok(terms.length > 0);
-  assert.equal(html.match(/>TOS<\/a>/g)?.length, terms.length);
-  assert.equal(html.match(/>Website<\/a>/g)?.length, providers.filter((block) => /^  url:/m.test(block)).length);
+  assert.equal(html.match(/TOS<\/a>/g)?.length, terms.length);
+  assert.equal(html.match(/Website<\/a>/g)?.length, providers.filter((block) => /^  url:/m.test(block)).length);
   assert.equal(read('llms.txt').match(/\[Terms\]\(/g)?.length, terms.length);
   for (const url of terms) {
     assert.ok(html.includes(url), url);
