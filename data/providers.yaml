@@ -25,13 +25,14 @@
   prefixes: *kasper_prefixes
   dot: [dot.nat64.dk]
 - name: level66.network
-  url: https://level66.network/services/#nat64
+  url: https://level66.network/
   terms: https://level66.network/services/#nat64
   location: Germany / Anycast
   monitors: [793297082, 793297075, 796178148]
   dns64: ["2001:67c:2960::64", "2001:67c:2960::6464"]
   prefixes: ["2001:67c:2960:6464::/96"]
 - name: Trex
+  url: https://www.trex.fi
   terms: https://www.trex.fi/2011/dns64.html
   location: Finland / Tampere
   monitors: [785082843, 785082844, 796178159]
