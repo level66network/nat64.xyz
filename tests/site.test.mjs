@@ -31,15 +31,17 @@ test('should load no assets from third parties', () => {
 
 test('should list every provider with its prefixes', () => {
   assert.equal(html.match(/<tr role="?row"? class="?provider/g)?.length, providers.length);
+  assert.equal(html.match(/\sdata-copy[\s>]/g)?.length, providers.length);
   for (const value of prefixes) {
     assert.ok(html.includes(value), value);
   }
 });
 
-test('should link the terms of exactly the providers that have them', () => {
+test('should link website and terms of exactly the providers that have them', () => {
   const terms = providers.flatMap((block) => block.match(/^  terms: (\S+)/m)?.[1] ?? []);
   assert.ok(terms.length > 0);
-  assert.equal(html.match(/>Terms<\/a>/g)?.length, terms.length);
+  assert.equal(html.match(/>TOS<\/a>/g)?.length, terms.length);
+  assert.equal(html.match(/>Website<\/a>/g)?.length, providers.filter((block) => /^  url:/m.test(block)).length);
   assert.equal(read('llms.txt').match(/\[Terms\]\(/g)?.length, terms.length);
   for (const url of terms) {
     assert.ok(html.includes(url), url);
