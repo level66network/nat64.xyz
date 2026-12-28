@@ -26,14 +26,15 @@ body { margin: 0; }
 .providers [aria-sort="ascending"] button::after { content: " ↑"; }
 .providers [aria-sort="descending"] button::after { content: " ↓"; }
 .providers td p { margin: 0 0 var(--space-2); }
+.providers td:has(> .links) { vertical-align: middle; }
 .links { display: flex; flex-direction: column; gap: var(--space-1); }
-.providers .btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-color: var(--border); background: var(--surface); color: var(--text); font-size: var(--text-xs); font-family: inherit; text-decoration: none; cursor: pointer; }
+.providers .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-color: var(--border); background: var(--surface); color: var(--text); font-size: var(--text-xs); font-family: inherit; text-decoration: none; cursor: pointer; }
 .providers .btn:hover { border-color: var(--text-muted); background: var(--surface-alt); }
 .providers .copy { padding: var(--space-2); }
 .providers .copy[data-icon="check"] { color: var(--state-ok); border-color: currentColor; background: var(--state-ok-tint); }
 .providers .copy[data-icon="cross"] { color: var(--state-down); border-color: currentColor; background: var(--state-down-tint); }
 .icon { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.copy-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.copy-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .none { color: var(--text-muted); }
 
 .site-footer { background: var(--surface-alt); padding-block: var(--space-8); }
