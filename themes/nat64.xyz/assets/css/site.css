@@ -30,11 +30,11 @@ body { margin: 0; }
 .links a { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); line-height: calc(var(--text-base) * var(--leading-relaxed)); text-decoration: none; }
 .links a:hover { text-decoration: underline; }
 .providers a:hover, .copy:hover { color: var(--text-muted); }
-.copy { display: inline-flex; padding: var(--space-2); border: 0; background: none; color: var(--text); cursor: pointer; }
+.copy { display: inline-flex; align-items: center; height: calc(var(--text-base) * var(--leading-relaxed)); padding: 0 var(--space-2); border: 0; background: none; color: var(--text); cursor: pointer; }
 .copy[data-icon="check"] { color: var(--state-ok); }
 .copy[data-icon="cross"] { color: var(--state-down); }
 .icon { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.copy-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.copy-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
 .none { color: var(--text-muted); }
 
 .site-footer { background: var(--surface-alt); padding-block: var(--space-8); }
